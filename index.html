@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海旅游攻略 | Shanghai Travel Guide</title>
+    <style>
+        :root {
+            --primary: #c41e3a;
+            --primary-dark: #9b1a2e;
+            --gold: #d4a843;
+            --bg: #faf8f5;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --border: #e8e4dc;
+            --shadow: 0 2px 16px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 560px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 60%, rgba(196,30,58,0.35) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 30%, rgba(212,168,67,0.2) 0%, transparent 50%);
+        }
+        .hero .skyline {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 45%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Crect x='100' y='40' width='30' height='160' fill='%2311131a'/%3E%3Crect x='140' y='80' width='25' height='120' fill='%23141822'/%3E%3Crect x='175' y='20' width='22' height='180' fill='%2311131a'/%3E%3Crect x='210' y='60' width='35' height='140' fill='%23161b28'/%3E%3Crect x='260' y='100' width='20' height='100' fill='%23141822'/%3E%3Crect x='295' y='10' width='28' height='190' fill='%2311131a'/%3E%3Crect x='340' y='70' width='24' height='130' fill='%23161b28'/%3E%3Crect x='400' y='50' width='30' height='150' fill='%23141822'/%3E%3Crect x='445' y='90' width='18' height='110' fill='%2311131a'/%3E%3Crect x='480' y='30' width='26' height='170' fill='%23161b28'/%3E%3Crect x='520' y='70' width='32' height='130' fill='%23141822'/%3E%3Crect x='570' y='110' width='20' height='90' fill='%2311131a'/%3E%3Crect x='610' y='45' width='28' height='155' fill='%23161b28'/%3E%3Crect x='655' y='85' width='22' height='115' fill='%23141822'/%3E%3Crect x='695' y='5' width='30' height='195' fill='%2311131a'/%3E%3Crect x='740' y='55' width='25' height='145' fill='%23161b28'/%3E%3Crect x='780' y='95' width='20' height='105' fill='%23141822'/%3E%3Crect x='815' y='25' width='28' height='175' fill='%2311131a'/%3E%3Crect x='860' y='65' width='24' height='135' fill='%23161b28'/%3E%3Crect x='900' y='105' width='18' height='95' fill='%23141822'/%3E%3Crect x='935' y='35' width='30' height='165' fill='%2311131a'/%3E%3Crect x='980' y='75' width='22' height='125' fill='%23161b28'/%3E%3Crect x='1020' y='50' width='28' height='150' fill='%23141822'/%3E%3Crect x='1060' y='90' width='20' height='110' fill='%2311131a'/%3E%3Crect x='1100' y='15' width='26' height='185' fill='%23161b28'/%3E%3C/svg%3E") repeat-x bottom;
+            background-size: 1200px 200px;
+            opacity: 0.6;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #fff;
+            padding: 0 24px;
+        }
+        .hero-content .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+        }
+        .hero-content h1 {
+            font-size: clamp(42px, 7vw, 80px);
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #fff 30%, #e0c88e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content .subtitle {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        .scroll-hint .arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid rgba(255,255,255,0.5);
+            border-bottom: 2px solid rgba(255,255,255,0.5);
+            transform: rotate(45deg);
+            animation: scrollBounce 2s infinite;
+        }
+        @keyframes scrollBounce {
+            0%, 100% { transform: rotate(45deg) translate(0,0); opacity: 0.5; }
+            50% { transform: rotate(45deg) translate(8px,8px); opacity: 1; }
+        }
+
+        /* ===== Navigation with Dropdown ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+        .nav-logo {
+            display: none;
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 18px;
+            letter-spacing: 2px;
+            padding: 14px 8px;
+            margin-right: 24px;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+        .nav-menu > li {
+            position: relative;
+        }
+        .nav-menu > li > a {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 16px 18px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .nav-menu > li > a::after {
+            content: '▾';
+            font-size: 10px;
+            margin-left: 2px;
+            transition: transform 0.2s;
+        }
+        .nav-menu > li:hover > a,
+        .nav-menu > li.active > a {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .nav-menu > li:hover > a::after {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            min-width: 180px;
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+            list-style: none;
+        }
+        .nav-menu > li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+        }
+        .dropdown li a {
+            display: block;
+            padding: 10px 24px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .dropdown li a:hover {
+            color: var(--primary);
+            background: #fef3f5;
+        }
+        .dropdown li a .sub-icon {
+            margin-right: 8px;
+            font-size: 12px;
+        }
+
+        /* Mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 16px 8px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .hamburger span {
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        /* ===== Main Content ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section { padding: 64px 0; }
+        section:nth-child(even):not(.no-bg) { background: #fff; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title .cn {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .section-title .en {
+            font-size: 14px;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .section-title .divider {
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== Cards Grid ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .card-body { padding: 20px; }
+        .card-body h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .card-body .tag {
+            display: inline-block;
+            background: #fef3f5;
+            color: var(--primary);
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .card-body p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .card-body .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .card-body .info-row span { display: flex; align-items: center; gap: 4px; }
+
+        /* Color blocks */
+        .img-placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+        }
+        .img-ph1 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .img-ph2 { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .img-ph3 { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .img-ph4 { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .img-ph5 { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .img-ph6 { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .img-ph7 { background: linear-gradient(135deg, #e91e63, #c2185b); }
+        .img-ph8 { background: linear-gradient(135deg, #00bcd4, #0097a7); }
+        .img-ph9 { background: linear-gradient(135deg, #ff6f61, #e0554a); }
+        .img-ph10 { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+        /* ===== Timeline ===== */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        .timeline-item .day-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .timeline-item h3 { font-size: 20px; margin-bottom: 8px; }
+        .timeline-item .schedule { list-style: none; padding: 0; }
+        .timeline-item .schedule li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .timeline-item .schedule li:last-child { border-bottom: none; }
+        .timeline-item .schedule li strong { color: var(--text); }
+
+        /* One-day compact timeline */
+        .oneday-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .oneday-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+        .oneday-card .time-slot {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .oneday-card h4 { font-size: 17px; margin-bottom: 6px; }
+        .oneday-card p { font-size: 13px; color: var(--text-light); }
+
+        /* ===== Food ===== */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .food-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .food-card:hover { transform: translateY(-3px); }
+        .food-card .emoji { font-size: 48px; margin-bottom: 12px; }
+        .food-card h4 { font-size: 18px; margin-bottom: 4px; }
+        .food-card .en-name {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        .food-card p { font-size: 13px; color: var(--text-light); }
+
+        /* Restaurant table */
+        .restaurant-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .restaurant-table thead th {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 20px;
+            font-size: 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .restaurant-table tbody td {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+        }
+        .restaurant-table tbody tr:last-child td { border-bottom: none; }
+        .restaurant-table tbody tr:hover { background: #fef3f5; }
+        .restaurant-table .rn { font-weight: 600; color: var(--text); }
+        .restaurant-table .price { color: var(--primary); font-weight: 600; }
+
+        /* ===== Tips ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .tip-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+        }
+        .tip-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tip-card p { font-size: 14px; color: var(--text-light); }
+
+        /* FAQ */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .faq-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .faq-item .faq-q {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .faq-item .faq-q .faq-icon {
+            color: var(--primary);
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+        .faq-item.open .faq-q .faq-icon { transform: rotate(45deg); }
+        .faq-item .faq-a {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            padding-left: 32px;
+        }
+        .faq-item.open .faq-a {
+            max-height: 300px;
+            margin-top: 12px;
+        }
+
+        /* ===== Stats bar ===== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+            padding: 40px 0;
+        }
+        .stat .num {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        .stat .label { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        /* ===== Back to top ===== */
+        .back-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(196,30,58,0.35);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        .back-top.show { opacity: 1; visibility: visible; }
+        .back-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 14px;
+        }
+        footer .love { color: var(--primary); }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .nav-logo { display: block; }
+            .nav-menu { justify-content: flex-start; }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: repeat(2, 1fr); }
+            .oneday-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .hero { height: 60vh; min-height: 400px; }
+
+            .hamburger { display: flex; }
+            .nav-inner { flex-wrap: wrap; }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-bottom: 8px;
+            }
+            .nav-menu.open { display: flex; }
+            .nav-menu > li > a { border-bottom: none; padding: 12px 16px; }
+            .nav-menu > li > a::after { margin-left: auto; }
+
+            .dropdown {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                background: transparent;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                padding: 0 0 0 20px;
+            }
+            .dropdown.open { display: block; }
+            .dropdown li a { padding: 8px 24px; font-size: 13px; }
+
+            .restaurant-table { font-size: 12px; }
+            .restaurant-table thead th,
+            .restaurant-table tbody td { padding: 10px 12px; }
+
+            .faq-item .faq-q { font-size: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .food-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: 1fr 1fr; }
+            section { padding: 40px 0; }
+            .hero-content h1 { letter-spacing: 4px; }
+            .back-top { bottom: 20px; right: 20px; width: 38px; height: 38px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+    <div class="hero-content">
+        <div class="badge">TRAVEL GUIDE</div>
+        <h1>上海</h1>
+        <p class="subtitle">东方明珠 · 魔力之都</p>
+    </div>
+    <div class="skyline"></div>
+    <div class="scroll-hint"><div class="arrow"></div></div>
+</header>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">上海攻略</div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <!-- 景点指南 -->
+            <li>
+                <a data-section="overview">景点指南</a>
+                <ul class="dropdown">
+                    <li><a href="#overview"><span class="sub-icon">&#x1F3D9;</span>热门景点</a></li>
+                    <li><a href="#pudong"><span class="sub-icon">&#x1F307;</span>浦东新区</a></li>
+                    <li><a href="#puxi"><span class="sub-icon">&#x1F3DB;</span>浦西老城</a></li>
+                    <li><a href="#culture"><span class="sub-icon">&#x1F3AD;</span>文化体验</a></li>
+                </ul>
+            </li>
+            <!-- 行程规划 -->
+            <li>
+                <a data-section="itinerary">行程规划</a>
+                <ul class="dropdown">
+                    <li><a href="#itinerary"><span class="sub-icon">&#x1F4C5;</span>三日经典</a></li>
+                    <li><a href="#oneday"><span class="sub-icon">&#x26A1;</span>一日精华</a></li>
+                </ul>
+            </li>
+            <!-- 美食地图 -->
+            <li>
+                <a data-section="food">美食地图</a>
+                <ul class="dropdown">
+                    <li><a href="#food"><span class="sub-icon">&#x1F372;</span>必吃美食</a></li>
+                    <li><a href="#restaurants"><span class="sub-icon">&#x1F37D;</span>推荐餐厅</a></li>
+                </ul>
+            </li>
+            <!-- 实用信息 -->
+            <li>
+                <a data-section="tips">实用信息</a>
+                <ul class="dropdown">
+                    <li><a href="#tips"><span class="sub-icon">&#x1F4DD;</span>出行贴士</a></li>
+                    <li><a href="#faq"><span class="sub-icon">&#x2753;</span>常见问题</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ===== Stats ===== -->
+<section class="container no-bg" style="padding: 40px 0;">
+    <div class="stats-bar">
+        <div class="stat"><div class="num">16</div><div class="label">市辖区</div></div>
+        <div class="stat"><div class="num">6340</div><div class="label">平方公里</div></div>
+        <div class="stat"><div class="num">2400+</div><div class="label">万人口</div></div>
+        <div class="stat"><div class="num">18条</div><div class="label">地铁线路</div></div>
+    </div>
+</section>
+
+<!-- ===== 热门景点 ===== -->
+<section id="overview">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">热门景点</div>
+            <div class="en">Must-Visit Attractions</div>
+            <div class="divider"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="img-placeholder img-ph1">&#x1F3D9;</div>
+                <div class="card-body">
+                    <span class="tag">地标</span>
+                    <h3>外滩 The Bund</h3>
+                    <p>黄浦江畔的万国建筑博览群，52幢风格迥异的古典复兴大楼，隔江相望陆家嘴天际线。夜晚灯光璀璨，是上海最经典的明信片画面。</p>
+                    <div class="info-row">
+                        <span>⏰ 全天开放</span>
+                        <span>🎫 免费</span>
+                        <span>🚇 南京东路站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph2">&#x1F5FC;</div>
+                <div class="card-body">
+                    <span class="tag">地标</span>
+                    <h3>东方明珠广播电视塔</h3>
+                    <p>468米高的上海象征，11个大小不一的球体串联，259米处设有全透明悬空观光廊，360°俯瞰浦江两岸壮丽景色。</p>
+                    <div class="info-row">
+                        <span>⏰ 8:00-21:30</span>
+                        <span>🎫 ¥199起</span>
+                        <span>🚇 陆家嘴站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph3">&#x1F3EF;</div>
+                <div class="card-body">
+                    <span class="tag">园林</span>
+                    <h3>豫园 & 城隍庙</h3>
+                    <p>始建于明代的江南古典园林，曲径通幽的亭台楼阁。毗邻的城隍庙小吃街汇集南翔小笼等地道美食，是体验老上海风情的必到之处。</p>
+                    <div class="info-row">
+                        <span>⏰ 8:30-17:00</span>
+                        <span>🎫 ¥40</span>
+                        <span>🚇 豫园站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph4">&#x1F309;</div>
+                <div class="card-body">
+                    <span class="tag">现代</span>
+                    <h3>上海中心大厦</h3>
+                    <p>632米的中国第一高楼，"龙型"螺旋外观。118层"上海之巅"观光厅以18米/秒的高速电梯直达，55秒登顶俯瞰全城。</p>
+                    <div class="info-row">
+                        <span>⏰ 8:30-22:00</span>
+                        <span>🎫 ¥180</span>
+                        <span>🚇 陆家嘴站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph5">&#x1F3DB;</div>
+                <div class="card-body">
+                    <span class="tag">文化</span>
+                    <h3>田子坊</h3>
+                    <p>泰康路弄堂里的石库门建筑群改造而成的艺术创意街区，狭小巷弄间遍布独立设计师店、画廊、手作工坊和咖啡馆。</p>
+                    <div class="info-row">
+                        <span>⏰ 10:00-22:00</span>
+                        <span>🎫 免费</span>
+                        <span>🚇 打浦桥站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph6">&#x1F3AC;</div>
+                <div class="card-body">
+                    <span class="tag">主题乐园</span>
+                    <h3>上海迪士尼乐园</h3>
+                    <p>中国大陆首座迪士尼乐园，拥有全球最高最大的奇幻童话城堡、创极速光轮等独家项目，适合全家出游。</p>
+                    <div class="info-row">
+                        <span>⏰ 8:30-20:30</span>
+                        <span>🎫 ¥475起</span>
+                        <span>🚇 迪士尼站</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 浦东新区 ===== -->
+<section id="pudong">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">浦东新区深度游</div>
+            <div class="en">Explore Pudong</div>
+            <div class="divider"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="img-placeholder img-ph7">&#x1F307;</div>
+                <div class="card-body">
+                    <span class="tag">天际线</span>
+                    <h3>陆家嘴金融城</h3>
+                    <p>金茂大厦（88层）、上海环球金融中心（100层）、上海中心大厦（128层）并称"厨房三件套"，构成世界级天际线。环形天桥上每日数千人打卡拍照。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph8">&#x1F30A;</div>
+                <div class="card-body">
+                    <span class="tag">亲子</span>
+                    <h3>上海海昌海洋公园</h3>
+                    <p>位于临港新片区，拥有全球首创的"超级海洋碗"、火山漂流和虎鲸表演，是国内旗舰级海洋主题公园。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph2">&#x1F4DA;</div>
+                <div class="card-body">
+                    <span class="tag">文化地标</span>
+                    <h3>上海图书馆东馆</h3>
+                    <p>2022年开放的国内最大单体图书馆，面积11.5万㎡。极简几何建筑本身就是一件艺术品，馆藏丰富，阅读空间绝美。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 浦西老城 ===== -->
+<section id="puxi">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">浦西老城深度游</div>
+            <div class="en">Explore Puxi</div>
+            <div class="divider"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="img-placeholder img-ph5">&#x1F3ED;</div>
+                <div class="card-body">
+                    <span class="tag">历史街区</span>
+                    <h3>武康路 — 安福路</h3>
+                    <p>永不拓宽的64条马路之一。武康大楼（诺曼底公寓）是上海最上镜的历史建筑。安福路汇集话剧艺术中心、买手店与网红餐厅。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph3">&#x1F3DB;</div>
+                <div class="card-body">
+                    <span class="tag">石库门</span>
+                    <h3>新天地 & 思南公馆</h3>
+                    <p>新天地将石库门老建筑与现代商业完美结合。思南公馆保留51栋老洋房，定期举办露天音乐会与书集，是上海最精致的街区之一。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph1">&#x1F338;</div>
+                <div class="card-body">
+                    <span class="tag">古刹</span>
+                    <h3>静安寺 & 龙华寺</h3>
+                    <p>静安寺是上海最古老的佛寺（1700年历史），金碧辉煌的古刹矗立于繁华商圈中。龙华寺则以千年古塔和新年撞钟仪式闻名。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 文化体验（新增） ===== -->
+<section id="culture">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">文化体验</div>
+            <div class="en">Cultural Experiences</div>
+            <div class="divider"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="img-placeholder img-ph9">&#x1F3AD;</div>
+                <div class="card-body">
+                    <span class="tag">博物馆</span>
+                    <h3>上海博物馆</h3>
+                    <p>馆藏文物近百万件，以青铜器、陶瓷、书画为特色。人民广场馆免费开放（需预约），东馆2024年全新开放，展出面积翻倍。</p>
+                    <div class="info-row">
+                        <span>⏰ 9:00-17:00</span>
+                        <span>🎫 免费</span>
+                        <span>🚇 人民广场站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph10">&#x1F3A8;</div>
+                <div class="card-body">
+                    <span class="tag">当代艺术</span>
+                    <h3>西岸美术馆大道</h3>
+                    <p>黄浦江西岸绵延5公里的艺术长廊，汇集龙美术馆、余德耀美术馆、西岸美术馆等世界级展馆，是亚洲新兴的艺术地标。</p>
+                    <div class="info-row">
+                        <span>⏰ 各馆不同</span>
+                        <span>🎫 ¥60-200</span>
+                        <span>🚇 龙华中路站</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-placeholder img-ph4">&#x1F3B6;</div>
+                <div class="card-body">
+                    <span class="tag">演艺</span>
+                    <h3>上海大剧院 & 文化广场</h3>
+                    <p>人民广场周边汇聚上海大剧院、上海音乐厅、文化广场等一流演出场所，芭蕾、交响乐、音乐剧轮番上演，是文艺爱好者的天堂。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 三日经典行程 ===== -->
+<section id="itinerary">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">三日经典行程</div>
+            <div class="en">3-Day Classic Itinerary</div>
+            <div class="divider"></div>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="day-badge">Day 1</div>
+                <h3>浦东现代都市线</h3>
+                <ul class="schedule">
+                    <li><strong>09:00</strong> — 上海中心大厦"上海之巅"观光厅，俯瞰城市全景</li>
+                    <li><strong>11:00</strong> — 漫步陆家嘴环形天桥，打卡"三件套"合影</li>
+                    <li><strong>12:30</strong> — 正大广场或国金中心午餐</li>
+                    <li><strong>14:00</strong> — 上海海洋水族馆（全球最长海底隧道）</li>
+                    <li><strong>16:30</strong> — 浦东滨江大道骑行/散步</li>
+                    <li><strong>19:00</strong> — 登上东方明珠旋转餐厅，赏浦江夜景晚餐</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="day-badge">Day 2</div>
+                <h3>浦西人文历史线</h3>
+                <ul class="schedule">
+                    <li><strong>09:00</strong> — 豫园 & 城隍庙老街（南翔小笼早餐）</li>
+                    <li><strong>11:30</strong> — 沿外滩万国建筑群步行至外白渡桥</li>
+                    <li><strong>13:00</strong> — 南京路步行街午餐 & 逛街</li>
+                    <li><strong>15:00</strong> — 上海博物馆（免费，需预约）</li>
+                    <li><strong>17:30</strong> — 新天地石库门街区漫步，享受精致晚餐</li>
+                    <li><strong>20:00</strong> — 外滩夜景 + 黄浦江游船</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="day-badge">Day 3</div>
+                <h3>文艺弄堂探索线</h3>
+                <ul class="schedule">
+                    <li><strong>09:30</strong> — 武康路漫步（武康大楼、巴金故居、罗密欧阳台）</li>
+                    <li><strong>11:30</strong> — 安福路/五原路网红咖啡馆 brunch</li>
+                    <li><strong>13:30</strong> — 田子坊弄堂淘宝 & 琉璃艺术博物馆</li>
+                    <li><strong>16:00</strong> — 思南公馆花园洋房群下午茶</li>
+                    <li><strong>18:30</strong> — 静安寺商圈晚餐（推荐本帮菜老字号）</li>
+                    <li><strong>21:00</strong> — 外滩茂悦VUE Bar或罗斯福色戒酒吧，收官之夜</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 一日精华游（新增） ===== -->
+<section id="oneday" class="no-bg">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">一日精华游</div>
+            <div class="en">24-Hour Express Itinerary</div>
+            <div class="divider"></div>
+        </div>
+        <p style="text-align:center;color:var(--text-light);margin-bottom:32px;font-size:14px;">时间紧张？这条路线浓缩了上海最精华的体验，一天之内感受魔都的古典与现代。</p>
+        <div class="oneday-grid">
+            <div class="oneday-card">
+                <div class="time-slot">08:00 — 10:00</div>
+                <h4>🥟 豫园 + 城隍庙早餐</h4>
+                <p>清晨趁人少逛豫园园林，随后在南翔馒头店品尝正宗小笼包，感受上海清晨的烟火气。</p>
+            </div>
+            <div class="oneday-card">
+                <div class="time-slot">10:30 — 12:00</div>
+                <h4>🏛 外滩万国建筑群</h4>
+                <p>从外白渡桥沿江步行至十六铺，一览52幢古典建筑与对岸陆家嘴的时空对话。上午光线最佳。</p>
+            </div>
+            <div class="oneday-card">
+                <div class="time-slot">12:30 — 14:00</div>
+                <h4>🍜 南京路 + 午餐</h4>
+                <p>沿南京路步行街向东走，随心选一家本帮菜馆午餐。推荐老正兴或上海老饭店的午市套餐。</p>
+            </div>
+            <div class="oneday-card">
+                <div class="time-slot">14:30 — 16:30</div>
+                <h4>🏙 上海中心 / 东方明珠</h4>
+                <p>地铁过江至陆家嘴，登顶上海中心118层或东方明珠，从高空俯瞰全城。晴天能见度可达数十公里。</p>
+            </div>
+            <div class="oneday-card">
+                <div class="time-slot">17:00 — 18:30</div>
+                <h4>☕ 武康路日落漫步</h4>
+                <p>在武康大楼前拍照留念，沿武康路—安福路散步，选一家咖啡馆休憩，看梧桐树影斑驳。</p>
+            </div>
+            <div class="oneday-card">
+                <div class="time-slot">19:00 — 21:00</div>
+                <h4>🌃 外滩夜景收官</h4>
+                <p>返回外滩欣赏灯光秀。万国建筑群与陆家嘴天际线同时亮灯的那一刻，是上海送给你的告别礼物。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 必吃美食 ===== -->
+<section id="food">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">必吃美食</div>
+            <div class="en">Must-Eat Delicacies</div>
+            <div class="divider"></div>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="emoji">🥟</div>
+                <h4>南翔小笼包</h4>
+                <div class="en-name">Steamed Soup Dumplings</div>
+                <p>皮薄馅大、汤汁鲜美，豫园南翔馒头店始创于1900年，是上海味道的活化石。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🥟</div>
+                <h4>生煎馒头</h4>
+                <div class="en-name">Pan-Fried Buns</div>
+                <p>底部金黄酥脆、内馅多汁，大壶春和小杨生煎代表了清水派和混水派两种风格。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🦀</div>
+                <h4>大闸蟹</h4>
+                <div class="en-name">Hairy Crab</div>
+                <p>每年9-11月最肥美，蟹黄饱满。推荐老字号王宝和，有"蟹大王"之美誉。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🍜</div>
+                <h4>葱油拌面</h4>
+                <div class="en-name">Scallion Oil Noodles</div>
+                <p>看似简单却考验功夫的上海家常面食，葱香浓郁、油而不腻，是深夜食堂的灵魂慰藉。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🍖</div>
+                <h4>红烧肉</h4>
+                <div class="en-name">Braised Pork Belly</div>
+                <p>浓油赤酱的本帮菜代表作，肥而不腻、入口即化。老吉士、福1088等老洋房餐厅最地道。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🥮</div>
+                <h4>鲜肉月饼</h4>
+                <div class="en-name">Pork Mooncake</div>
+                <p>酥皮包裹鲜美肉馅，中秋前后光明邨门口排队数小时，刚出炉热乎乎的最好吃。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🍲</div>
+                <h4>腌笃鲜</h4>
+                <div class="en-name">Spring Bamboo Shoot Soup</div>
+                <p>春笋、咸肉、鲜肉小火慢炖，汤白汁浓，是上海人最想念的一口"家的味道"。</p>
+            </div>
+            <div class="food-card">
+                <div class="emoji">🍡</div>
+                <h4>青团</h4>
+                <div class="en-name">Green Rice Ball</div>
+                <p>清明时令点心，艾草汁糯米皮包裹豆沙或咸蛋黄肉松馅，沈大成、杏花楼最具代表性。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 推荐餐厅（新增） ===== -->
+<section id="restaurants">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">推荐餐厅</div>
+            <div class="en">Recommended Restaurants</div>
+            <div class="divider"></div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="restaurant-table">
+                <thead>
+                    <tr>
+                        <th>餐厅</th>
+                        <th>类型</th>
+                        <th>人均</th>
+                        <th>推荐菜</th>
+                        <th>地址</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rn">老吉士酒家</td>
+                        <td>本帮菜</td>
+                        <td class="price">¥150-250</td>
+                        <td>红烧肉、蟹粉豆腐、葱烤鲫鱼</td>
+                        <td>天平路41号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">福1088</td>
+                        <td>本帮菜（精致）</td>
+                        <td class="price">¥400-600</td>
+                        <td>清炒河虾仁、红烧肉、熏鱼</td>
+                        <td>镇宁路375号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">南翔馒头店</td>
+                        <td>小吃/点心</td>
+                        <td class="price">¥60-120</td>
+                        <td>蟹粉小笼、鲜肉小笼</td>
+                        <td>豫园路85号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">大壶春</td>
+                        <td>生煎/小吃</td>
+                        <td class="price">¥30-50</td>
+                        <td>鲜肉生煎、虾仁生煎</td>
+                        <td>四川中路136号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">光明邨大酒家</td>
+                        <td>本帮菜/点心</td>
+                        <td class="price">¥80-150</td>
+                        <td>鲜肉月饼、酱鸭、鸡汁小馄饨</td>
+                        <td>淮海中路588号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">王宝和酒家</td>
+                        <td>蟹宴/本帮菜</td>
+                        <td class="price">¥300-500</td>
+                        <td>清蒸大闸蟹、蟹粉小笼、蟹粉豆腐</td>
+                        <td>福州路603号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">保罗酒家</td>
+                        <td>本帮菜（亲民）</td>
+                        <td class="price">¥80-130</td>
+                        <td>油爆虾、草头圈子、响油鳝丝</td>
+                        <td>富民路271号</td>
+                    </tr>
+                    <tr>
+                        <td class="rn">绿波廊</td>
+                        <td>本帮菜/点心宴</td>
+                        <td class="price">¥150-300</td>
+                        <td>桂花拉糕、眉毛酥、蟹粉小笼</td>
+                        <td>豫园路115号</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 实用贴士 ===== -->
+<section id="tips">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">出行贴士</div>
+            <div class="en">Travel Tips</div>
+            <div class="divider"></div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <h4>🚇 交通出行</h4>
+                <p>地铁覆盖全城，推荐下载"Metro大都会"APP刷码乘车。打车用滴滴或高德。共享单车遍布街头，短距离首选。</p>
+            </div>
+            <div class="tip-card">
+                <h4>📱 必备APP</h4>
+                <p>支付宝/微信支付几乎覆盖所有消费场景。高德地图查路线、大众点评找美食、12306订火车票。</p>
+            </div>
+            <div class="tip-card">
+                <h4>🌤 最佳季节</h4>
+                <p>春秋（3-5月、9-11月）气候宜人，是最佳旅游季。夏季炎热多雨，冬季湿冷但游客少、酒店便宜。</p>
+            </div>
+            <div class="tip-card">
+                <h4>🏨 住宿建议</h4>
+                <p>推荐住在南京东路/人民广场（去哪都近）或静安寺（精致街区氛围）。外滩沿线奢华酒店适合追求品质的旅客。</p>
+            </div>
+            <div class="tip-card">
+                <h4>🗣 语言沟通</h4>
+                <p>上海话与普通话差异较大，但绝大多数人会说普通话。年轻人英语OK，年长者可能需要手势和翻译APP辅助。</p>
+            </div>
+            <div class="tip-card">
+                <h4>💰 消费水平</h4>
+                <p>一线城市消费，人均餐饮¥30-300不等。多数景点¥20-200门票区间。住宿青旅¥80起，五星酒店¥800起。</p>
+            </div>
+            <div class="tip-card">
+                <h4>🔌 实用细节</h4>
+                <p>电压220V，使用国标插座。公共场所多有免费WiFi。多数商场/景点设有行李寄存柜。</p>
+            </div>
+            <div class="tip-card">
+                <h4>⚠ 注意事项</h4>
+                <p>外滩周末人流量巨大，注意财物安全。热门餐厅建议提前在大众点评排队取号。上海地铁末班车约22:30-23:00。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 常见问题（新增） ===== -->
+<section id="faq" class="no-bg">
+    <div class="container">
+        <div class="section-title">
+            <div class="cn">常见问题</div>
+            <div class="en">Frequently Asked Questions</div>
+            <div class="divider"></div>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>上海玩几天比较合适？</div>
+                <div class="faq-a">建议至少安排3-4天。3天可以覆盖核心景点和美食，4天可以加入迪士尼或西岸艺术区等深度体验。如果只有1天，参考我们的一日精华路线也能玩得很充实。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>上海旅游大概需要多少预算？</div>
+                <div class="faq-a">经济型：¥500-800/天（青旅+地铁+小吃+免费景点）；舒适型：¥1000-2000/天（三星酒店+打车+餐厅+主要景点门票）；享受型：¥3000+/天（五星酒店+精致餐饮+专车）。不含往返大交通。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>不会中文能在上海自由行吗？</div>
+                <div class="faq-a">基本可以。地铁有英文报站和标识，主要景点有英文导览，年轻人大多能进行简单的英语交流。建议下载翻译APP（如Google Translate或有道翻译）以备不时之需。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>外滩和陆家嘴哪个更适合看夜景？</div>
+                <div class="faq-a">两个角度各有特色：外滩（浦西侧）看的是陆家嘴摩天楼群的天际线灯光秀，黄浦江游船看两岸风景，陆家嘴（浦东侧）看的是外滩万国建筑群的金色灯光带。如果只能选一个，推荐在外滩一侧看陆家嘴亮灯。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>上海有哪些适合带小孩的地方？</div>
+                <div class="faq-a">迪士尼乐园是首选。此外还有上海科技馆（互动性强）、上海自然博物馆（恐龙化石震撼）、上海海洋水族馆（超长海底隧道）、上海野生动物园，以及浦东的世纪公园都非常适合亲子游。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span class="faq-icon">+</span>需要提前预订景点门票吗？</div>
+                <div class="faq-a">热门景点建议提前在线预订。上海博物馆、自然博物馆等免费场馆需在微信公众号提前预约（旺季可能约满）。迪士尼门票、东方明珠等可通过官网或旅行平台预订，现场买票常需排队。</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Back to top ===== -->
+<button class="back-top" id="backTop" title="回到顶部">↑</button>
+
+<!-- ===== Footer ===== -->
+<footer>
+    <p>上海旅游攻略 <span class="love">♥</span> 2026</p>
+    <p style="margin-top:8px;font-size:12px;">东方明珠 · 魔力之都 · 欢迎你</p>
+</footer>
+
+<script>
+(function() {
+    // -- Elements --
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('navMenu');
+    var backTop = document.getElementById('backTop');
+    var sections = document.querySelectorAll('section[id]');
+    var navLinks = navMenu.querySelectorAll('a[href]');
+    var dropdownParents = navMenu.querySelectorAll('li:has(.dropdown)');
+
+    // -- Mobile hamburger --
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('open');
+        navMenu.classList.toggle('open');
+    });
+
+    // -- Mobile: toggle dropdown on click (not hover) --
+    dropdownParents.forEach(function(li) {
+        li.querySelector(':scope > a').addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                var dd = li.querySelector('.dropdown');
+                if (dd) dd.classList.toggle('open');
+            }
+        });
+    });
+
+    // -- Smooth scroll for all nav links --
+    navLinks.forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            var href = a.getAttribute('href');
+            if (!href) return;
+            e.preventDefault();
+            var target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // Close mobile menu after click
+            if (window.innerWidth <= 768) {
+                hamburger.classList.remove('open');
+                navMenu.classList.remove('open');
+                dropdownParents.forEach(function(li) {
+                    var dd = li.querySelector('.dropdown');
+                    if (dd) dd.classList.remove('open');
+                });
+            }
+        });
+    });
+
+    // -- Active nav highlight --
+    function updateActive() {
+        var current = '';
+        sections.forEach(function(s) {
+            if (scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+        });
+        dropdownParents.forEach(function(li) {
+            li.classList.remove('active');
+        });
+        navLinks.forEach(function(a) {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) {
+                a.classList.add('active');
+                var parentLi = a.closest('.nav-menu > li');
+                if (parentLi) parentLi.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', updateActive);
+
+    // -- Back to top --
+    window.addEventListener('scroll', function() {
+        if (scrollY > 600) backTop.classList.add('show');
+        else backTop.classList.remove('show');
+    });
+    backTop.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // -- FAQ accordion --
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+            var wasOpen = item.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.faq-item.open').forEach(function(el) {
+                el.classList.remove('open');
+            });
+            // Toggle clicked
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
